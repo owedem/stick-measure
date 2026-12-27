@@ -20,17 +20,18 @@ jobs:
       - run: pip install ziglang==0.17.1
       - name: Build from source
         run: python build.py
-      - name: Compare with the released zip
+      - name: Compare with the released zip   # the zip was built on Linux; see the readme for the 4 bytes Windows rounds differently
+        if: runner.os == 'Linux'
         run: python verify.py
       - name: Test the maths
         if: runner.os == 'Linux'
         run: |
           for t in geom survey target pairs; do g++ -std=c++20 -O2 -w test/${t}_test.cpp -o /tmp/$t && /tmp/$t; done
-      - name: Load the released DLL in Windows
+      - name: Load the released DLL and the one just built in Windows
         if: runner.os == 'Windows'
         run: |
           Expand-Archive release/Stick_Measure.zip out
-          python -c "import ctypes,os; ctypes.WinDLL(os.path.abspath('out/mods/stick_measure/stick_measure.dll')); print('loads')"
+          python -c "import ctypes,os; [ctypes.WinDLL(os.path.abspath(p)) for p in ('out/mods/stick_measure/stick_measure.dll','mod/stick_measure.dll')]; print('both load')"
   release:
     needs: verify
     if: startsWith(github.ref, 'refs/tags/v')

@@ -4,7 +4,7 @@ A Dirt Town mod that measures between your grade sticks and shows how far to rai
 
 **[Download the beta](https://github.com/owedem/stick-measure/releases)** (get `Stick_Measure.zip`, not "Source code")
 
-> **Beta.** The [Nexus Mods page](https://www.nexusmods.com/dirttown/mods/765) isn't public yet: the file is waiting for Nexus's manual review, so Nexus has not approved it. Not tested in co-op.
+> **Beta.** Not tested in co-op. On [Nexus Mods](https://www.nexusmods.com/dirttown/mods/765) this zip has passed the automatic file checks. An earlier upload, which also had the source code in it, is still waiting for Nexus's manual review.
 
 ## Install
 
@@ -31,7 +31,9 @@ That downloads the Dirt Town Mod Loader's SDK and Dear ImGui (at a fixed version
 python verify.py
 ```
 
-Run it after `build.py`. It compares the DLL in `release/Stick_Measure.zip` with the one you just built, byte for byte apart from the build time and checksum in the header. GitHub runs the same check on Linux and Windows before each release.
+Run it after `build.py`. It compares the DLL in `release/Stick_Measure.zip` with the one you just built, byte for byte apart from the build time and checksum in the header. GitHub runs the same check before each release.
+
+The released DLL was built on Linux, so run the check there for an exact match. Built on Windows, the DLL works the same but 4 bytes come out different: a constant in the compiler's own maths library, rounded to fewer digits on Windows.
 
 ## What the DLL does
 

@@ -3,7 +3,7 @@ Measures between your grade sticks in Dirt Town and shows how far to raise or lo
 **Download `Stick_Measure.zip` below.** You don't need the "Source code" files.
 
 ## This is a beta
-- **Nexus Mods review is still pending.** The file is held there for a manual check, so Nexus has not approved it yet.
+- **Nexus Mods:** this zip has passed the site's automatic file checks. An earlier upload, which also had the source code in it, is still waiting for a **manual review**, so nobody at Nexus has checked the mod by hand yet.
 - Tested in the game by its author. Not tested in co-op.
 - For Dirt Town build `8bc760ee0dcf` (20 December 2026) only. On any other build it turns itself off.
 
@@ -14,7 +14,7 @@ Measures between your grade sticks in Dirt Town and shows how far to raise or lo
 4. In game, take out your grade sticks and press **F4**.
 
 ## Checked before release
-GitHub's servers built the mod from the public source, and this release was only made because the result matched the DLL in the zip. You can repeat it with the steps in the [readme](https://github.com/owedem/stick-measure#build-it).
+GitHub's servers built the mod from the public source on Linux and compared it with the DLL in this zip. They match, apart from the build time and checksum every DLL carries. This release is only made if that check passes. You can repeat it with the steps in the [readme](https://github.com/owedem/stick-measure#build-it).
 
 SHA-256 of `Stick_Measure.zip`: `9fa67bf8730b81af043019f762e116c3c6af9eeca0b361093342dde0d1ff70da`
 
