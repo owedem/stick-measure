@@ -3,7 +3,7 @@ Measures between your grade sticks in Dirt Town and shows how far to raise or lo
 **Download `Stick_Measure.zip` below.** You don't need the "Source code" files.
 
 ## This is a beta
-- **Nexus Mods:** this zip has passed the site's automatic file checks. An earlier upload, which also had the source code in it, is still waiting for a **manual review**, so nobody at Nexus has checked the mod by hand yet.
+- **Nexus Mods:** support has confirmed the latest version is approved. [Get it there](https://www.nexusmods.com/dirttown/mods/765) if you prefer.
 - Tested in the game by its author. Not tested in co-op.
 - For Dirt Town build `8bc760ee0dcf` (20 December 2026) only. On any other build it turns itself off.
 

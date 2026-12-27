@@ -4,7 +4,7 @@ A Dirt Town mod that measures between your grade sticks and shows how far to rai
 
 **[Download the beta](https://github.com/owedem/stick-measure/releases)** (get `Stick_Measure.zip`, not "Source code")
 
-> **Beta.** Not tested in co-op. On [Nexus Mods](https://www.nexusmods.com/dirttown/mods/765) this zip has passed the automatic file checks. An earlier upload, which also had the source code in it, is still waiting for Nexus's manual review.
+> **Beta.** Not tested in co-op. Also on [Nexus Mods](https://www.nexusmods.com/dirttown/mods/765), where support has confirmed the latest version is approved.
 
 ## Install
 
