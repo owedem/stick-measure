@@ -40,6 +40,10 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - run: gh release create "$GITHUB_REF_NAME" release/Stick_Measure.zip --prerelease --title "Stick Measure 0.9.6 beta" --notes-file release/NOTES.md
+      - name: Attach the checked zip and the notes
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --title "Stick Measure 0.9.6 beta" --notes ""
+          gh release upload "$GITHUB_REF_NAME" release/Stick_Measure.zip --clobber
+          gh release edit "$GITHUB_REF_NAME" --prerelease --title "Stick Measure 0.9.6 beta" --notes-file release/NOTES.md
         env:
           GH_TOKEN: ${{ github.token }}
