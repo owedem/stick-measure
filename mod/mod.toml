@@ -1,0 +1,94 @@
+# Stick Measure: distances, height differences, slopes and corner angles between your grade sticks.
+# Installed as mods\stick_measure\ with stick_measure.dll next to this file. It only reads the game: it never
+# changes your sticks, your site or your save.
+name = "Stick Measure"
+version = "0.9.6"
+author = "Owen"
+description = "Shows distances, heights, slopes and angles between your grade sticks, in a panel and on the sticks. Opening a stick's height shows how the sticks near it compare. F4 opens the menu."
+loader = "2.0.4"
+enabled = true
+needs = ["stick_measure.dll"]
+events = ["frame", "camera"]
+# Only the build it was made for (20 December 2026). On any other the loader leaves it off, so it can never show
+# wrong numbers after an update.
+game = ["8bc760ee0dcf"]
+
+[[setting]]
+name = "menu key"
+default = "F4"
+help = "Opens and closes the Stick Measure menu. Not F8 or F9: the game uses both itself."
+
+[[setting]]
+name = "panel"
+default = "true"
+help = "The measurements panel, while the grade sticks are in your hand: true or false."
+
+[[setting]]
+name = "labels"
+default = "true"
+help = "Floating labels between the sticks of the colour in your hand: true or false."
+
+[[setting]]
+name = "units"
+default = "metres"
+help = "metres or feet."
+
+[[setting]]
+name = "steep warning"
+default = "10"
+help = "Slopes over this many percent turn amber, Steep (10 = 1 m up for every 10 m along). A guide for loaded trucks, not a limit in the game."
+
+[[setting]]
+name = "too steep"
+default = "15"
+help = "Slopes over this many percent turn red, Very steep. A guide for loaded trucks, not a limit in the game."
+
+[[setting]]
+name = "label distance"
+default = "120"
+help = "Floating labels show up to this many metres from the camera (10 to 500)."
+
+[[setting]]
+name = "panel side"
+default = "right"
+help = "Which side of the screen the panel sits on: left or right."
+
+[[setting]]
+name = "panel top"
+default = "22"
+help = "How far down the screen the panel starts, in percent (0 to 80)."
+
+[[setting]]
+name = "panel size"
+default = "1.0"
+help = "Makes the panel and labels bigger or smaller (0.7 to 1.6)."
+
+[[setting]]
+name = "height boxes"
+default = "true"
+help = "While a stick's height is open, shows the heights of the sticks near it: true or false."
+
+[[setting]]
+name = "height box distance"
+default = "40"
+help = "How near, in metres, a stick has to be to the open one to get a box (5 to 500)."
+
+[[setting]]
+name = "pad view"
+default = "auto"
+help = "How a pad is measured. auto: as a road when it is long and thin, else round its edge. road or yard: always that."
+
+[[setting]]
+name = "target grade"
+default = "off"
+help = "off, steady (one even slope between the two ends) or custom (the target slope below, from the start). It only tells you what to move."
+
+[[setting]]
+name = "target slope"
+default = "8"
+help = "The slope aimed for when target grade is custom, in percent (0 to 100). It runs up or down, the way the road already does."
+
+[[setting]]
+name = "crossfall"
+default = "level"
+help = "What a target grade does with a pad's lean. level: flat from side to side. match: keeps the lean of your end pairs along the road."

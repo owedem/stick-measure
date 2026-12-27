@@ -1,0 +1,6 @@
+obj/
+third_party/
+*.dll
+*.lib
+*.pdb
+__pycache__/
