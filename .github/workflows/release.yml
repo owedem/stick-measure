@@ -1,0 +1,44 @@
+name: Build and verify
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ziglang==0.17.1
+      - name: Build from source
+        run: python build.py
+      - name: Compare with the released zip
+        run: python verify.py
+      - name: Test the maths
+        if: runner.os == 'Linux'
+        run: |
+          for t in geom survey target pairs; do g++ -std=c++20 -O2 -w test/${t}_test.cpp -o /tmp/$t && /tmp/$t; done
+      - name: Load the released DLL in Windows
+        if: runner.os == 'Windows'
+        run: |
+          Expand-Archive release/Stick_Measure.zip out
+          python -c "import ctypes,os; ctypes.WinDLL(os.path.abspath('out/mods/stick_measure/stick_measure.dll')); print('loads')"
+  release:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "$GITHUB_REF_NAME" release/Stick_Measure.zip --prerelease --title "Stick Measure 0.9.6 beta" --notes-file release/NOTES.md
+        env:
+          GH_TOKEN: ${{ github.token }}

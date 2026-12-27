@@ -2,7 +2,17 @@
 
 A Dirt Town mod that measures between your grade sticks and shows how far to raise or lower each one for a smooth road. It only measures and advises: it never moves a stick or changes your save.
 
-Download the finished mod from [Nexus Mods](https://www.nexusmods.com/dirttown/mods/765). This is its source code.
+**[Download the beta](https://github.com/owedem/stick-measure/releases)** (get `Stick_Measure.zip`, not "Source code")
+
+> **Beta.** The [Nexus Mods page](https://www.nexusmods.com/dirttown/mods/765) isn't public yet: the file is waiting for Nexus's manual review, so Nexus has not approved it. Not tested in co-op.
+
+## Install
+
+You need the [Dirt Town Mod Loader](https://github.com/veilednet/DirtTownModLoader) (tested with 4.1.6) and Dirt Town build `8bc760ee0dcf` (20 December 2026). On any other build the mod turns itself off.
+
+1. Close the game and back up your save.
+2. Copy the `stick_measure` folder from the zip's `mods` folder into the game's `mods` folder.
+3. In game, take out your grade sticks and press **F4**.
 
 ## Build it
 
@@ -14,6 +24,14 @@ python build.py
 ```
 
 That downloads the Dirt Town Mod Loader's SDK and Dear ImGui (at a fixed version), then makes `mod/stick_measure.dll`. The finished mod is everything in the `mod` folder.
+
+## Check the download
+
+```
+python verify.py
+```
+
+Run it after `build.py`. It compares the DLL in `release/Stick_Measure.zip` with the one you just built, byte for byte apart from the build time and checksum in the header. GitHub runs the same check on Linux and Windows before each release.
 
 ## What the DLL does
 
@@ -30,6 +48,7 @@ That downloads the Dirt Town Mod Loader's SDK and Dear ImGui (at a fixed version
 | `src` | The mod. `stick_measure.cpp` is the main file, the rest is the maths |
 | `test` | Tests for the maths. Each one is a single file, for example `g++ -std=c++20 test/geom_test.cpp` |
 | `mod` | The mod's settings file and licences. The built DLL goes here |
+| `release` | The zip players download, and its release notes |
 
 ## Credits
 
